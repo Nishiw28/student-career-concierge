@@ -1,0 +1,42 @@
+[0:00 - HOOK]
+Hello everyone. As students and job seekers, we often find ourselves overwhelmed by the dual stress of keeping up with final exams while actively hunting for internships and full-time roles. Managing dates, planning study hours, and preparing for interviews can feel like a full-time administrative burden.
+
+[0:20 - WHAT IT IS]
+To solve this, I built the Student/Career Concierge. It is an intelligent, secure, multi-agent assistant designed to automate study plans, track job application deadlines, and fetch customized interview preparation resources under the Agents for Good track.
+
+[0:40 - SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the banner, the Student/Career Concierge is automated, secure, and intelligent, focusing on study planning, career tracking, and strict data security.
+
+[1:00 - ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let us walk through how the workflow operates under the hood. 
+(pause)
+First, every user query enters through the Security Checkpoint node where raw inputs are parsed, personal identifiable information is redacted, and jailbreaks or prompt injections are blocked.
+If the input is safe, the Orchestrator agent evaluates the request and delegates tasks to specialized sub-agents using built-in AgentTools.
+For study queries, it routes to the Study Planner agent, which analyzes exam dates and plans daily study guides.
+For career tracking, it routes to the Career Tracker agent, which manages applications and retrieves interview guidelines.
+If a write operation is requested, the workflow routes to the Human Confirmation node, which pauses execution to wait for user consent.
+Once approved, the Save Data node invokes the local MCP Server tools to store the plans or applications, finally returning the confirmation through the Final Response node.
+
+[2:00 - LIVE DEMO]
+(switch to playground at localhost:18081)
+Let us run a few test cases in the live playground.
+First, we will submit a request to track a new job application.
+(pause)
+I will type: "I want to add a job application: Software Engineer role at Google with a deadline of July 20."
+(pause)
+Notice how the workflow pauses. The Human Confirmation node has yielded a RequestInput interrupt in the UI, asking us to approve the write operation.
+Once I type "Yes" and resume, the local MCP Server tool "add_job_application" is executed, and we see the confirmation showing the Google application has been successfully saved to our database.
+Next, let us try study planning. I will input: "Create a study plan for my Chemistry exam on July 15."
+(pause)
+The orchestrator delegates this to the Study Planner agent, which computes a customized daily preparation schedule leading up to July 15.
+
+[3:00 - SECURITY & MCP]
+(show terminal or console audit log)
+Our Security Checkpoint ensures that personal emails or phone numbers are completely redacted using regular expressions before they ever reach the model. It also checks for prompt injections and logs everything as structured JSON audit trails.
+Our MCP server hosts five specialized local tools that allow our sub-agents to query and modify study schedules, job applications, and fetch customized interview tips for roles like Software Engineers, Product Managers, and Data Analysts.
+
+[3:30 - IMPACT / CLOSE]
+The Student/Career Concierge helps students save hundreds of planning hours while ensuring their personal data remains private and secure. 
+Thank you.
